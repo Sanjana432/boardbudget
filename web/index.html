@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>BoardBudget · Rail load analysis</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the comparison</a>
+  <header class="top"><a href="/" aria-label="BoardBudget home">BoardBudget</a><span>Power budget</span></header>
+  <main id="main">
+    <section class="intro" aria-labelledby="title">
+      <h1 id="title">Rail load analysis</h1>
+      <p>Compare startup, active and idle loads. See which rail exceeds its usable current before committing a design change.</p>
+    </section>
+    <section id="report" aria-labelledby="board-title" aria-busy="true">
+      <div class="board-header"><h2 id="board-title">Board comparison</h2><label for="view">Show mode <select id="view"><option value="startup">Startup</option><option value="active">Active</option><option value="idle">Idle</option></select></label></div>
+      <div class="summary" id="summary" aria-label="Summary for selected mode"></div>
+      <div class="workbench">
+        <section class="panel rails" aria-labelledby="rail-title">
+          <div class="section-header"><h2 id="rail-title">Current by rail</h2><p>Both loads in a rail use the same scale. The line marks usable current.</p><p id="limiting"></p></div>
+          <div id="rail-results" class="rail-results"></div>
+        </section>
+        <form class="panel controls" id="analyze" aria-label="Comparison inputs">
+          <h2>Candidate change</h2>
+          <label for="component">Component</label>
+          <select id="component"><option value="">Compare without a change</option></select>
+          <div class="control-grid">
+            <div><label for="mode">Operating mode</label><select id="mode"><option value="startup">Startup</option><option value="active">Active</option><option value="idle">Idle</option></select></div>
+            <div><label for="current">New current <span>mA</span></label><input id="current" type="number" min="0" max="100000" step="1" required></div>
+          </div>
+          <div class="actions"><button type="submit">Compare loads</button><button type="button" id="reset" class="outline">Load example</button></div>
+          <p id="status" role="status" aria-live="polite">Loading the example board…</p>
+          <details>
+            <summary>Import or edit board JSON</summary>
+            <label for="file">Board file</label>
+            <input type="file" id="file" accept=".json,application/json">
+            <label for="board">Board description</label>
+            <textarea id="board" rows="11" spellcheck="false" maxlength="65536"></textarea>
+            <p class="hint">Supply a board with named rails and component currents for all three modes.</p>
+          </details>
+        </form>
+      </div>
+      <section class="panel modes" aria-labelledby="mode-title">
+        <div class="section-header"><h2 id="mode-title">Operating modes</h2><p>Total output power and rails over their usable limit.</p></div>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable operating modes comparison">
+          <table><thead><tr><th scope="col">Mode</th><th scope="col">Baseline power</th><th scope="col">Candidate power</th><th scope="col">Baseline overloads</th><th scope="col">Candidate overloads</th></tr></thead><tbody id="mode-results"></tbody></table>
+        </div>
+      </section>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "boardbudget",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node server.ts",
+    "test": "node --test test/board.test.ts",
+    "analyze": "node cli.ts analyze",
+    "demo": "node cli.ts demo",
+    "example": "node cli.ts example"
+  }
+}
