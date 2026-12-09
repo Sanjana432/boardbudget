@@ -57,3 +57,5 @@ node --check web/app.js
 ```
 
 The tests exercise the actual CLI and loopback HTTP API, including an overloaded startup and candidate fix, capacity rounding, 64 KiB input limits, strict reference validation, and exact power calculations.
+
+[Engineering walkthrough](ENGINEERING.md) covers a reproducible comparison, the expected evidence, and the model boundary.
